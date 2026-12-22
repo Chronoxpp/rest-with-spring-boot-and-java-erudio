@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/person/v1")
+@RequestMapping("/api/book/v1")
 @Tag(name = "Book", description = "Endpoints for Managing Books")
 public class BookController implements BookControllerDocs
 {
