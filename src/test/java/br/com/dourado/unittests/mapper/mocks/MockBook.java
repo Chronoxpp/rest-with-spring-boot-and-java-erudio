@@ -1,4 +1,4 @@
-package br.com.dourado.unit_tests.mapper.mocks;
+package br.com.dourado.unittests.mapper.mocks;
 
 import br.com.dourado.data.dto.BookDTO;
 import br.com.dourado.model.Book;

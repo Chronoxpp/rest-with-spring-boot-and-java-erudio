@@ -1,10 +1,10 @@
-package br.com.dourado.services;
+package br.com.dourado.unittests.services;
 
-import br.com.dourado.data.dto.BookDTO;
+import br.com.dourado.data.dto.PersonDTO;
 import br.com.dourado.exception.RequiredObjectIsNullException;
-import br.com.dourado.model.Book;
-import br.com.dourado.repository.BookRepository;
-import br.com.dourado.unit_tests.mapper.mocks.MockBook;
+import br.com.dourado.model.Person;
+import br.com.dourado.repository.PersonRepository;
+import br.com.dourado.unittests.mapper.mocks.MockPerson;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,7 +15,6 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,22 +23,22 @@ import static org.mockito.Mockito.*;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @ExtendWith(MockitoExtension.class)
-public class BookServicesHATEOASTest
+public class PersonServicesTest
 {
-  private MockBook input;
+  private MockPerson input;
 
   @Mock
-  private BookRepository repository;
+  private PersonRepository repository;
 
   @InjectMocks
-  private BookService service;
+  private PersonServices service;
 
   private AutoCloseable closeable;
 
   @BeforeEach
   void setUp()
   {
-    input = new MockBook();
+    input = new MockPerson();
     closeable = MockitoAnnotations.openMocks(this);
   }
 
@@ -52,10 +51,10 @@ public class BookServicesHATEOASTest
   @Test
   void findById()
   {
-    Book book = input.mockEntity(1);
-    book.setId(1L);
+    Person person = input.mockEntity(1);
+    person.setId(1L);
 
-    when(repository.findById(1L)).thenReturn(Optional.of(book));
+    when(repository.findById(1L)).thenReturn(Optional.of(person));
 
     var result = service.findById(1L);
 
@@ -68,7 +67,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("self")
-            && link.getHref().endsWith("/api/book/v1/1")
+            && link.getHref().endsWith("/api/person/v1/1")
           && link.getType().equals("GET")
         )
     );
@@ -78,7 +77,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("findAll")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("GET")
         )
     );
@@ -88,7 +87,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("create")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("POST")
         )
     );
@@ -98,7 +97,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("update")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("PUT")
         )
     );
@@ -108,42 +107,42 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("delete")
-            && link.getHref().endsWith("/api/book/v1/1")
+            && link.getHref().endsWith("/api/person/v1/1")
             && link.getType().equals("DELETE")
         )
     );
 
     assertEquals(
-      "Author test1",
-      result.getAuthor()
+      "Address Test1",
+      result.getAddress()
     );
 
     assertEquals(
-      2,
-      result.getPrice()
+      "First Name Test1",
+      result.getFirstName()
     );
 
     assertEquals(
-      "Title test1",
-      result.getTitle()
+      "Last Name Test1",
+      result.getLastName()
     );
 
     assertEquals(
-      LocalDate.of(2026, 3, 2),
-      result.getLaunchDate()
+      "Female",
+      result.getGender()
     );
   }
 
   @Test
   void create()
   {
-    Book book = input.mockEntity(1);
-    Book persisted = book;
+    Person person = input.mockEntity(1);
+    Person persisted = person;
     persisted.setId(1L);
 
-    BookDTO dto = input.mockDTO(1);
+    PersonDTO dto = input.mockDTO(1);
 
-    when(repository.save(book)).thenReturn(persisted);
+    when(repository.save(person)).thenReturn(persisted);
 
     var result = service.create(dto);
 
@@ -156,7 +155,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("self")
-            && link.getHref().endsWith("/api/book/v1/1")
+            && link.getHref().endsWith("/api/person/v1/1")
             && link.getType().equals("GET")
         )
     );
@@ -166,7 +165,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("findAll")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("GET")
         )
     );
@@ -176,7 +175,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("create")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("POST")
         )
     );
@@ -186,7 +185,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("update")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("PUT")
         )
     );
@@ -196,34 +195,34 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("delete")
-            && link.getHref().endsWith("/api/book/v1/1")
+            && link.getHref().endsWith("/api/person/v1/1")
             && link.getType().equals("DELETE")
         )
     );
 
     assertEquals(
-      "Author test1",
-      result.getAuthor()
+      "Address Test1",
+      result.getAddress()
     );
 
     assertEquals(
-      2,
-      result.getPrice()
+      "First Name Test1",
+      result.getFirstName()
     );
 
     assertEquals(
-      "Title test1",
-      result.getTitle()
+      "Last Name Test1",
+      result.getLastName()
     );
 
     assertEquals(
-      LocalDate.of(2026, 3, 2),
-      result.getLaunchDate()
+      "Female",
+      result.getGender()
     );
   }
 
   @Test
-  void testCreateWithNullBook()
+  void testCreateWithNullPerson()
   {
     Exception exception = assertThrows(
       RequiredObjectIsNullException.class,
@@ -239,15 +238,15 @@ public class BookServicesHATEOASTest
   @Test
   void update()
   {
-    Book book = input.mockEntity(1);
-    Book persisted = book;
+    Person person = input.mockEntity(1);
+    Person persisted = person;
     persisted.setId(1L);
 
-    BookDTO dto = input.mockDTO(1);
+    PersonDTO dto = input.mockDTO(1);
 
     when(repository.findById(1L)).thenReturn(Optional.of(persisted));
 
-    when(repository.save(book)).thenReturn(persisted);
+    when(repository.save(person)).thenReturn(persisted);
 
     var result = service.update(dto);
 
@@ -260,7 +259,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("self")
-            && link.getHref().endsWith("/api/book/v1/1")
+            && link.getHref().endsWith("/api/person/v1/1")
             && link.getType().equals("GET")
         )
     );
@@ -270,7 +269,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("findAll")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("GET")
         )
     );
@@ -280,7 +279,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("create")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("POST")
         )
     );
@@ -290,7 +289,7 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("update")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("PUT")
         )
     );
@@ -300,34 +299,34 @@ public class BookServicesHATEOASTest
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("delete")
-            && link.getHref().endsWith("/api/book/v1/1")
+            && link.getHref().endsWith("/api/person/v1/1")
             && link.getType().equals("DELETE")
         )
     );
 
     assertEquals(
-      "Author test1",
-      result.getAuthor()
+      "Address Test1",
+      result.getAddress()
     );
 
     assertEquals(
-      2,
-      result.getPrice()
+      "First Name Test1",
+      result.getFirstName()
     );
 
     assertEquals(
-      "Title test1",
-      result.getTitle()
+      "Last Name Test1",
+      result.getLastName()
     );
 
     assertEquals(
-      LocalDate.of(2026, 3, 2),
-      result.getLaunchDate()
+      "Female",
+      result.getGender()
     );
   }
 
   @Test
-  void testUpdateWithNullBook()
+  void testUpdateWithNullPerson()
   {
     Exception exception = assertThrows(
       RequiredObjectIsNullException.class,
@@ -343,183 +342,183 @@ public class BookServicesHATEOASTest
   @Test
   void delete()
   {
-    Book book = input.mockEntity(1);
-    book.setId(1L);
+    Person person = input.mockEntity(1);
+    person.setId(1L);
 
-    when(repository.findById(1L)).thenReturn(Optional.of(book));
+    when(repository.findById(1L)).thenReturn(Optional.of(person));
 
     assertDoesNotThrow(() -> service.delete(1L));
 
     verify(repository, times(1)).findById(anyLong());
-    verify(repository, times(1)).delete(book);
+    verify(repository, times(1)).delete(person);
     verifyNoMoreInteractions(repository);
   }
 
   @Test
   void findAll()
   {
-    List<Book> list = input.mockEntityList();
+    List<Person> list = input.mockEntityList();
     when(repository.findAll()).thenReturn(list);
 
-    List<BookDTO> books = service.findAll();
+    List<PersonDTO> persons = service.findAll();
 
-    assertNotNull(books);
-    assertEquals(14, books.size());
+    assertNotNull(persons);
+    assertEquals(14, persons.size());
 
     //
 
-    var bookOne = books.get(1);
+    var personOne = persons.get(1);
 
-    assertNotNull(bookOne);
-    assertNotNull(bookOne.getId());
-    assertNotNull(bookOne.getLinks());
+    assertNotNull(personOne);
+    assertNotNull(personOne.getId());
+    assertNotNull(personOne.getLinks());
 
     assertNotNull(
-      bookOne.getLinks()
+      personOne.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("self")
-            && link.getHref().endsWith("/api/book/v1/1")
+            && link.getHref().endsWith("/api/person/v1/1")
             && link.getType().equals("GET")
         )
     );
 
     assertNotNull(
-      bookOne.getLinks()
+      personOne.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("findAll")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("GET")
         )
     );
 
     assertNotNull(
-      bookOne.getLinks()
+      personOne.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("create")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("POST")
         )
     );
 
     assertNotNull(
-      bookOne.getLinks()
+      personOne.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("update")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("PUT")
         )
     );
 
     assertNotNull(
-      bookOne.getLinks()
+      personOne.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("delete")
-            && link.getHref().endsWith("/api/book/v1/1")
+            && link.getHref().endsWith("/api/person/v1/1")
             && link.getType().equals("DELETE")
         )
     );
 
     assertEquals(
-      "Author test1",
-      bookOne.getAuthor()
+      "Address Test1",
+      personOne.getAddress()
     );
 
     assertEquals(
-      2,
-      bookOne.getPrice()
+      "First Name Test1",
+      personOne.getFirstName()
     );
 
     assertEquals(
-      "Title test1",
-      bookOne.getTitle()
+      "Last Name Test1",
+      personOne.getLastName()
     );
 
     assertEquals(
-      LocalDate.of(2026, 3, 2),
-      bookOne.getLaunchDate()
+      "Female",
+      personOne.getGender()
     );
 
     //
 
-    var bookFour = books.get(4);
+    var personFour = persons.get(4);
 
-    assertNotNull(bookFour);
-    assertNotNull(bookFour.getId());
-    assertNotNull(bookFour.getLinks());
+    assertNotNull(personFour);
+    assertNotNull(personFour.getId());
+    assertNotNull(personFour.getLinks());
 
     assertNotNull(
-      bookFour.getLinks()
+      personFour.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("self")
-            && link.getHref().endsWith("/api/book/v1/4")
+            && link.getHref().endsWith("/api/person/v1/4")
             && link.getType().equals("GET")
         )
     );
 
     assertNotNull(
-      bookFour.getLinks()
+      personFour.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("findAll")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("GET")
         )
     );
 
     assertNotNull(
-      bookFour.getLinks()
+      personFour.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("create")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("POST")
         )
     );
 
     assertNotNull(
-      bookFour.getLinks()
+      personFour.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("update")
-            && link.getHref().endsWith("/api/book/v1")
+            && link.getHref().endsWith("/api/person/v1")
             && link.getType().equals("PUT")
         )
     );
 
     assertNotNull(
-      bookFour.getLinks()
+      personFour.getLinks()
         .stream()
         .anyMatch(
           link -> link.getRel().value().equals("delete")
-            && link.getHref().endsWith("/api/book/v1/4")
+            && link.getHref().endsWith("/api/person/v1/4")
             && link.getType().equals("DELETE")
         )
     );
 
     assertEquals(
-      "Author test4",
-      bookFour.getAuthor()
+      "Address Test4",
+      personFour.getAddress()
     );
 
     assertEquals(
-      8,
-      bookFour.getPrice()
+      "First Name Test4",
+      personFour.getFirstName()
     );
 
     assertEquals(
-      "Title test4",
-      bookFour.getTitle()
+      "Last Name Test4",
+      personFour.getLastName()
     );
 
     assertEquals(
-      LocalDate.of(2026, 3, 5),
-      bookFour.getLaunchDate()
+      "Male",
+      personFour.getGender()
     );
   }
 }

@@ -1,4 +1,4 @@
-package br.com.dourado.services;
+package br.com.dourado.unittests.services;
 
 import br.com.dourado.controllers.BookController;
 import br.com.dourado.data.dto.BookDTO;

@@ -1,4 +1,4 @@
-package br.com.dourado.services;
+package br.com.dourado.unittests.services;
 
 import br.com.dourado.data.dto.BookDTO;
 import br.com.dourado.exception.ResourceNotFoundException;

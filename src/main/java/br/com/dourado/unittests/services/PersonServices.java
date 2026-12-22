@@ -1,4 +1,4 @@
-package br.com.dourado.services;
+package br.com.dourado.unittests.services;
 
 import br.com.dourado.controllers.PersonController;
 import br.com.dourado.data.dto.PersonDTO;

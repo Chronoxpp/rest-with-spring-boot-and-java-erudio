@@ -2,7 +2,7 @@ package br.com.dourado.controllers;
 
 import br.com.dourado.controllers.docs.BookControllerDocs;
 import br.com.dourado.data.dto.BookDTO;
-import br.com.dourado.services.BookService;
+import br.com.dourado.unittests.services.BookService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
