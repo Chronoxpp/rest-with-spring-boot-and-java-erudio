@@ -1,9 +1,9 @@
-server:
-  port: 8888
+port: 8080
+cors:
+  originPatterns: http://localhost:8080,http://localhost:3000,https://www.erudio.com.br
 spring:
   application:
-    name:
-      spring.application.name=rest-with-spring-boot-and-java-erudio
+    name: rest-with-spring-boot-and-java-erudio
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
@@ -16,7 +16,7 @@ spring:
 logging:
   level:
     br.com.dourado: DEBUG
-spring-doc:
+springdoc:
   paths-to-match: /api/**/v1/**
   swagger-ui:
     use-root-path: true

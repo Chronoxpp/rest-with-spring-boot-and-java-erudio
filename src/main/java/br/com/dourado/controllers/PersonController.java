@@ -32,7 +32,7 @@ public class PersonController implements PersonControllerDocs
   }
 
   //Find a Person by id
-  @CrossOrigin(origins = "http://localhost:8080")
+  //@CrossOrigin(origins = "http://localhost:8080")
   @GetMapping(value = "/{id}",
     produces = {
       MediaType.APPLICATION_JSON_VALUE,
@@ -47,7 +47,7 @@ public class PersonController implements PersonControllerDocs
   }
 
   //Create a Person
-  @CrossOrigin(origins = {"http://localhost:8080", "https://www.erudio.com.br"})
+  //@CrossOrigin(origins = {"http://localhost:8080", "https://www.erudio.com.br"})
   @PostMapping(
     consumes = {
       MediaType.APPLICATION_JSON_VALUE,
