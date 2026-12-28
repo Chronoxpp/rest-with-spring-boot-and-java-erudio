@@ -103,8 +103,65 @@ class PersonControllerTest extends AbstractIntegrationTest
   }
 
   @Test
-  void findById()
+  @Order(3)
+  void findById() throws JsonProcessingException
   {
+    specification = new RequestSpecBuilder()
+      .addHeader(TestConfigs.HEADER_PARAM_ORIGIN, TestConfigs.ORIGIN_LOCAL)
+      .setBasePath("/api/person/v1")
+      .setPort(TestConfigs.SERVER_PORT)
+      .addFilter(new RequestLoggingFilter(LogDetail.ALL))
+      .addFilter(new ResponseLoggingFilter(LogDetail.ALL))
+      .build();
+
+    var content = given(specification)
+      .contentType(MediaType.APPLICATION_JSON_VALUE)
+      .pathParams("id", personDTO.getId())
+      .when()
+      .get("{id}")
+      .then()
+      .statusCode(200)
+      .extract()
+      .body()
+      .asString();
+
+    PersonDTO createdPerson = objectMapper.readValue(content, PersonDTO.class);
+
+    personDTO = createdPerson;
+
+    assertNotNull(createdPerson.getId());
+    assertNotNull(createdPerson.getFirstName());
+    assertNotNull(createdPerson.getLastName());
+    assertNotNull(createdPerson.getAddress());
+    assertNotNull(createdPerson.getGender());
+
+    assertTrue(createdPerson.getId() > 0);
+  }
+
+  @Test
+  @Order(4)
+  void findByIdWithWrongOrigin() throws JsonProcessingException
+  {
+    specification = new RequestSpecBuilder()
+      .addHeader(TestConfigs.HEADER_PARAM_ORIGIN, TestConfigs.ORIGIN_SEMERU)
+      .setBasePath("/api/person/v1")
+      .setPort(TestConfigs.SERVER_PORT)
+      .addFilter(new RequestLoggingFilter(LogDetail.ALL))
+      .addFilter(new ResponseLoggingFilter(LogDetail.ALL))
+      .build();
+
+    var content = given(specification)
+      .contentType(MediaType.APPLICATION_JSON_VALUE)
+      .pathParams("id", personDTO.getId())
+      .when()
+      .get("{id}")
+      .then()
+      .statusCode(403)
+      .extract()
+      .body()
+      .asString();
+
+    assertEquals("Invalid CORS request", content);
   }
 
   private void mockPerson()
