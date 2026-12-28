@@ -2,7 +2,7 @@ package br.com.dourado.controllers;
 
 import br.com.dourado.controllers.docs.PersonControllerDocs;
 import br.com.dourado.data.dto.PersonDTO;
-import br.com.dourado.unittests.services.PersonServices;
+import br.com.dourado.services.PersonServices;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
