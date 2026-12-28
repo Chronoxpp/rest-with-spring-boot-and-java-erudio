@@ -1,9 +1,10 @@
-package br.com.dourado.services;
+package br.com.dourado.unittests.services;
 
 import br.com.dourado.data.dto.PersonDTO;
 import br.com.dourado.exception.RequiredObjectIsNullException;
 import br.com.dourado.model.Person;
 import br.com.dourado.repository.PersonRepository;
+import br.com.dourado.services.PersonServices;
 import br.com.dourado.unittests.mapper.mocks.MockPerson;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

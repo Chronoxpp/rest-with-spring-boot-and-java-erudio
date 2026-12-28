@@ -1,9 +1,10 @@
-package br.com.dourado.services;
+package br.com.dourado.unittests.services;
 
 import br.com.dourado.data.dto.BookDTO;
 import br.com.dourado.exception.ResourceNotFoundException;
 import br.com.dourado.model.Book;
 import br.com.dourado.repository.BookRepository;
+import br.com.dourado.services.BookService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
