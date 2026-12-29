@@ -28,8 +28,8 @@ class PersonControllerTest extends AbstractIntegrationTest
   private static ObjectMapper objectMapper;
   private static PersonDTO personDTO;
 
-  @BeforeEach
-  void setUp()
+  @BeforeAll
+  static void setUp()
   {
     objectMapper = new ObjectMapper();
     objectMapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
@@ -116,7 +116,7 @@ class PersonControllerTest extends AbstractIntegrationTest
 
     var content = given(specification)
       .contentType(MediaType.APPLICATION_JSON_VALUE)
-      .pathParams("id", personDTO.getId())
+      .pathParam("id", personDTO.getId())
       .when()
       .get("{id}")
       .then()
@@ -152,7 +152,7 @@ class PersonControllerTest extends AbstractIntegrationTest
 
     var content = given(specification)
       .contentType(MediaType.APPLICATION_JSON_VALUE)
-      .pathParams("id", personDTO.getId())
+      .pathParam("id", personDTO.getId())
       .when()
       .get("{id}")
       .then()
