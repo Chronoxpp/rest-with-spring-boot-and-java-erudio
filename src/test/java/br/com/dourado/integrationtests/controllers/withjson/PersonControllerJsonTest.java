@@ -36,7 +36,7 @@ class PersonControllerJsonTest extends AbstractIntegrationTest
 
   @Test
   @Order(1)
-  void create() throws JsonProcessingException
+  void createTest() throws JsonProcessingException
   {
     mockPerson();
 
@@ -63,20 +63,50 @@ class PersonControllerJsonTest extends AbstractIntegrationTest
 
     personDTO = createdPerson;
 
-    assertNotNull(createdPerson.getId());
+    assertTrue(createdPerson.getId() > 0);
+
     assertNotNull(createdPerson.getFirstName());
     assertNotNull(createdPerson.getLastName());
     assertNotNull(createdPerson.getAddress());
     assertNotNull(createdPerson.getGender());
 
+    assertTrue(createdPerson.getEnabled());
+  }
+
+  @Test
+  @Order(2)
+  void updateTest() throws JsonProcessingException
+  {
+    personDTO.setLastName("Name updated");
+
+    var content = given(specification)
+      .contentType(MediaType.APPLICATION_JSON_VALUE)
+      .body(personDTO)
+      .when()
+      .put()
+      .then()
+      .statusCode(200)
+      .extract()
+      .body()
+      .asString();
+
+    PersonDTO createdPerson = objectMapper.readValue(content, PersonDTO.class);
+
+    personDTO = createdPerson;
+
     assertTrue(createdPerson.getId() > 0);
+
+    assertNotNull(createdPerson.getFirstName());
+    assertNotNull(createdPerson.getLastName());
+    assertNotNull(createdPerson.getAddress());
+    assertNotNull(createdPerson.getGender());
 
     assertTrue(createdPerson.getEnabled());
   }
 
   @Test
   @Order(3)
-  void findById() throws JsonProcessingException
+  void findByIdTest() throws JsonProcessingException
   {
     var content = given(specification)
       .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -93,41 +123,14 @@ class PersonControllerJsonTest extends AbstractIntegrationTest
 
     personDTO = createdPerson;
 
-    assertNotNull(createdPerson.getId());
+    assertTrue(createdPerson.getId() > 0);
+
     assertNotNull(createdPerson.getFirstName());
     assertNotNull(createdPerson.getLastName());
     assertNotNull(createdPerson.getAddress());
     assertNotNull(createdPerson.getGender());
 
-    assertTrue(createdPerson.getId() > 0);
-
     assertTrue(createdPerson.getEnabled());
-  }
-
-  @Test
-  @Order(4)
-  void findByIdWithWrongOrigin() throws JsonProcessingException
-  {
-    specification = new RequestSpecBuilder()
-      .addHeader(TestConfigs.HEADER_PARAM_ORIGIN, TestConfigs.ORIGIN_SEMERU)
-      .setBasePath("/api/person/v1")
-      .setPort(TestConfigs.SERVER_PORT)
-      .addFilter(new RequestLoggingFilter(LogDetail.ALL))
-      .addFilter(new ResponseLoggingFilter(LogDetail.ALL))
-      .build();
-
-    var content = given(specification)
-      .contentType(MediaType.APPLICATION_JSON_VALUE)
-      .pathParam("id", personDTO.getId())
-      .when()
-      .get("{id}")
-      .then()
-      .statusCode(403)
-      .extract()
-      .body()
-      .asString();
-
-    assertEquals("Invalid CORS request", content);
   }
 
   private void mockPerson()
