@@ -4,6 +4,7 @@ import br.com.dourado.config.TestConfigs;
 import br.com.dourado.integrationtests.dto.PersonDTO;
 import br.com.dourado.integrationtests.testcontainers.AbstractIntegrationTest;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.builder.RequestSpecBuilder;
@@ -14,6 +15,8 @@ import io.restassured.specification.RequestSpecification;
 import org.junit.jupiter.api.*;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+
+import java.util.List;
 
 import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.*;
@@ -176,8 +179,51 @@ class PersonControllerJsonTest extends AbstractIntegrationTest
         .delete("{id}")
       .then()
         .statusCode(204);
+  }
 
+  @Test
+  @Order(6)
+  void findAllTest() throws JsonProcessingException
+  {
+    var persons = given(specification)
+      .accept(MediaType.APPLICATION_JSON_VALUE)
+      .when()
+        .get()
+      .then()
+        .statusCode(200)
+        .contentType(MediaType.APPLICATION_JSON_VALUE)
+      .extract()
+        .body()
+          .asString();
 
+    List<PersonDTO> personsDto = objectMapper.readValue(
+      persons,
+      new TypeReference<List<PersonDTO>>() {}
+    );
+
+    //Person one
+    PersonDTO personOne = personsDto.getFirst();
+
+    assertTrue(personOne.getId() > 0);
+
+    assertNotNull(personOne.getFirstName());
+    assertNotNull(personOne.getLastName());
+    assertNotNull(personOne.getAddress());
+    assertNotNull(personOne.getGender());
+
+    assertTrue(personOne.getEnabled());
+
+    //Person four
+    PersonDTO personFour = personsDto.get(4);
+
+    assertTrue(personFour.getId() > 0);
+
+    assertNotNull(personFour.getFirstName());
+    assertNotNull(personFour.getLastName());
+    assertNotNull(personFour.getAddress());
+    assertNotNull(personFour.getGender());
+
+    assertTrue(personFour.getEnabled());
   }
 
   private void mockPerson()
