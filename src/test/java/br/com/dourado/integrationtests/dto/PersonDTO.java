@@ -1,5 +1,6 @@
 package br.com.dourado.integrationtests.dto;
 
+import jakarta.xml.bind.annotation.XmlRootElement;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -11,6 +12,8 @@ import java.io.Serializable;
 @NoArgsConstructor
 @Data
 @EqualsAndHashCode(callSuper = false)
+
+@XmlRootElement
 public class PersonDTO implements Serializable
 {
     @Serial
