@@ -55,9 +55,10 @@ class PersonControllerJsonTest extends AbstractIntegrationTest
         .post()
       .then()
         .statusCode(200)
-        .extract()
+        .contentType(MediaType.APPLICATION_JSON_VALUE)
+      .extract()
         .body()
-        .asString();
+          .asString();
 
     PersonDTO createdPerson = objectMapper.readValue(content, PersonDTO.class);
 
@@ -83,12 +84,13 @@ class PersonControllerJsonTest extends AbstractIntegrationTest
       .contentType(MediaType.APPLICATION_JSON_VALUE)
       .body(personDTO)
       .when()
-      .put()
+        .put()
       .then()
-      .statusCode(200)
+        .statusCode(200)
+        .contentType(MediaType.APPLICATION_JSON_VALUE)
       .extract()
-      .body()
-      .asString();
+        .body()
+          .asString();
 
     PersonDTO createdPerson = objectMapper.readValue(content, PersonDTO.class);
 
@@ -112,12 +114,13 @@ class PersonControllerJsonTest extends AbstractIntegrationTest
       .contentType(MediaType.APPLICATION_JSON_VALUE)
       .pathParam("id", personDTO.getId())
       .when()
-      .get("{id}")
+        .get("{id}")
       .then()
-      .statusCode(200)
+        .statusCode(200)
+        .contentType(MediaType.APPLICATION_JSON_VALUE)
       .extract()
-      .body()
-      .asString();
+        .body()
+          .asString();
 
     PersonDTO createdPerson = objectMapper.readValue(content, PersonDTO.class);
 
@@ -131,6 +134,50 @@ class PersonControllerJsonTest extends AbstractIntegrationTest
     assertNotNull(createdPerson.getGender());
 
     assertTrue(createdPerson.getEnabled());
+  }
+
+  @Test
+  @Order(4)
+  void disableTest() throws JsonProcessingException
+  {
+    var content = given(specification)
+      .contentType(MediaType.APPLICATION_JSON_VALUE)
+      .pathParam("id", personDTO.getId())
+      .when()
+        .patch("{id}")
+      .then()
+        .statusCode(200)
+        .contentType(MediaType.APPLICATION_JSON_VALUE)
+      .extract()
+        .body()
+          .asString();
+
+    PersonDTO createdPerson = objectMapper.readValue(content, PersonDTO.class);
+
+    personDTO = createdPerson;
+
+    assertTrue(createdPerson.getId() > 0);
+
+    assertNotNull(createdPerson.getFirstName());
+    assertNotNull(createdPerson.getLastName());
+    assertNotNull(createdPerson.getAddress());
+    assertNotNull(createdPerson.getGender());
+
+    assertFalse(createdPerson.getEnabled());
+  }
+
+  @Test
+  @Order(5)
+  void deleteTest() throws JsonProcessingException
+  {
+    given(specification)
+      .pathParam("id", personDTO.getId())
+      .when()
+        .delete("{id}")
+      .then()
+        .statusCode(204);
+
+
   }
 
   private void mockPerson()
