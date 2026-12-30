@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -83,6 +84,11 @@ public class PersonServices
       linkTo(
         methodOn(PersonController.class).delete(dto.getId())
       ).withRel("delete").withType("DELETE"));
+
+    dto.add(
+      linkTo(
+        methodOn(PersonController.class).disable(dto.getId())
+      ).withRel("disable").withType("PATCH"));
   }
 
   public PersonDTO create(PersonDTO personDto)
@@ -119,6 +125,26 @@ public class PersonServices
     personStored.setGender(personDto.getGender());
 
     var dto = parseObject(repository.save(personStored), PersonDTO.class);
+
+    addHateoasLinks(dto);
+
+    return dto;
+  }
+
+  @Transactional
+  public PersonDTO disable(Long id)
+  {
+    logger.info("Disabling one person");
+
+    repository
+      .findById(id)
+      .orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
+
+    repository.disable(id);
+
+    var entity = repository.findById(id).get();
+
+    var dto = parseObject(entity, PersonDTO.class);
 
     addHateoasLinks(dto);
 
