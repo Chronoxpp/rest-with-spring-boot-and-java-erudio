@@ -85,6 +85,20 @@ public class PersonController implements PersonControllerDocs
     return service.update(person);
   }
 
+  @PatchMapping(
+    value = "/{id}",
+    produces = {
+      MediaType.APPLICATION_JSON_VALUE,
+      MediaType.APPLICATION_XML_VALUE,
+      MediaType.APPLICATION_YAML_VALUE
+    }
+  )
+  @Override
+  public PersonDTO disable(@PathVariable("id") Long id)
+  {
+    return service.disable(id);
+  }
+
   //Delete a Person
   @DeleteMapping(value = "/{id}")
   @Override
